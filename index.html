@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Fill Shop – ร้านขายรหัสเกม</title>
+<meta name="claude:search" content="เว็บไซต์ร้านขายรหัสเกมชื่อ Fill Shop ธีมสีแดง มีหมวดหมู่ Free Fire (เพชร) และ Robux เลือกซื้อแพ็กเกจ และมีส่วนสินค้าขายดีที่คำนวณจากยอดขายอัตโนมัติ คล้ายร้านเติมเกมออนไลน์">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--red:#e11d2e;--red2:#ff4d5a;--bg:#140607;--card:#220a0d;--line:#4a1218;--tx:#fff2f2;--mut:#e0a8ad}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;background:var(--bg);color:var(--tx);background-image:radial-gradient(circle at 50% -10%,#5a0d16 0,transparent 55%)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#1c070a;border-bottom:2px solid var(--red);display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+.logo{font-weight:800;font-size:22px;letter-spacing:1px;color:#fff;text-decoration:none}
+.logo b{color:var(--red2)}
+nav{display:flex;gap:6px}
+nav a{color:var(--tx);text-decoration:none;font-size:14px;padding:7px 11px;border-radius:20px;border:1px solid var(--line)}
+nav a.on{background:var(--red);border-color:var(--red)}
+main{max-width:900px;margin:0 auto;padding:16px 14px 40px}
+.hero{text-align:center;padding:22px 10px 6px}
+.hero h1{margin:0 0 6px;font-size:28px}
+.hero p{margin:0;color:var(--mut)}
+h2{font-size:19px;margin:26px 0 12px;border-left:4px solid var(--red);padding-left:10px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{display:block;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cat svg{display:block;width:100%;height:auto}
+.cat div{padding:10px 12px;font-weight:700;text-align:center}
+.cat:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative;display:flex;flex-direction:column;gap:6px}
+.p .n{font-weight:700;font-size:16px}
+.p .g{font-size:12px;color:var(--mut)}
+.p .pr{font-size:22px;font-weight:800;color:var(--red2)}
+.p .s{font-size:12px;color:var(--mut)}
+.tag{position:absolute;top:-8px;right:10px;background:linear-gradient(90deg,#ff7a00,var(--red));font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px}
+.btn{display:block;text-align:center;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:10px;border-radius:10px;margin-top:4px}
+.btn.o{background:none;border:1px solid var(--red);color:var(--tx);display:inline-block;padding:8px 14px;margin:0 0 6px}
+.banner{border-radius:16px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line)}
+.banner svg{display:block;width:100%;height:auto}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px 14px 30px;border-top:1px solid var(--line)}
+footer a{color:var(--red2)}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">FILL<b> SHOP</b></a>
+  <nav id="nav">
+    <a href="#home" data-r="home">หน้าแรก</a>
+    <a href="#freefire" data-r="freefire">Free Fire</a>
+    <a href="#robux" data-r="robux">Robux</a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>© Fill Shop · ติดต่อสั่งซื้อทาง <a id="ft" target="_blank" rel="noopener">LINE</a></footer>
+
+<script>
+// ===== แก้ไขข้อมูลร้านตรงนี้ =====
+var LINE_URL = "https://line.me/ti/p/~ใส่ไอดีไลน์ของคุณ";
+var BEST_COUNT = 4;   // จำนวนสินค้าขายดีที่จะโชว์ในหน้าแรก
+var MIN_SOLD = 50;    // ต้องขายได้อย่างน้อยเท่านี้ถึงจะขึ้น "ขายดี"
+// sold = ยอดขายที่ขายไปแล้ว (แก้ตัวเลขได้เลย) ราคาด้านล่างเป็นตัวอย่าง
+var CATS = {
+  freefire:{name:"Free Fire", unit:"เพชร", items:[
+    {n:"100 เพชร",pr:35,sold:320},{n:"310 เพชร",pr:99,sold:540},{n:"520 เพชร",pr:165,sold:210},
+    {n:"1,060 เพชร",pr:329,sold:120},{n:"2,180 เพชร",pr:659,sold:35},{n:"5,600 เพชร",pr:1649,sold:8}]},
+  robux:{name:"Robux", unit:"Robux", items:[
+    {n:"80 Robux",pr:39,sold:150},{n:"400 Robux",pr:179,sold:410},{n:"800 Robux",pr:349,sold:260},
+    {n:"1,700 Robux",pr:699,sold:90},{n:"4,500 Robux",pr:1790,sold:20}]}
+};
+// ===== โค้ดเว็บ =====
+var art = {
+ freefire:'<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a00"/><stop offset="1" stop-color="#b0001a"/></linearGradient></defs><rect width="400" height="220" fill="url(#a)"/><path d="M200 30c10 40 55 55 55 105a55 55 0 0 1-110 0c0-25 15-35 25-55 8 18 20 22 20 22s-5-45 10-72z" fill="#ffd34d"/><path d="M200 95c6 22 28 30 28 55a28 28 0 0 1-56 0c0-14 8-20 14-32 4 10 11 12 11 12s-3-20 3-35z" fill="#fff3b0"/><text x="200" y="205" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="sans-serif">FREE FIRE</text></svg>',
+ robux:'<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3f"/><stop offset="1" stop-color="#7a0f1a"/></linearGradient></defs><rect width="400" height="220" fill="url(#b)"/><polygon points="200,25 252,55 252,115 200,145 148,115 148,55" fill="#f2f2f2"/><polygon points="200,50 232,68 232,102 200,120 168,102 168,68" fill="#e11d2e"/><rect x="190" y="78" width="20" height="14" fill="#fff"/><text x="200" y="195" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="sans-serif">ROBUX</text></svg>'
+};
+function fmt(n){return n.toLocaleString("th-TH")}
+function card(key,it,tag){
+  var msg=encodeURIComponent("สนใจสั่งซื้อ "+CATS[key].name+" "+it.n+" ราคา "+it.pr+" บาท");
+  return '<div class="p">'+(tag?'<span class="tag">🔥 ขายดี</span>':'')+
+   '<div class="g">'+CATS[key].name+'</div><div class="n">'+it.n+'</div>'+
+   '<div class="pr">฿'+fmt(it.pr)+'</div><div class="s">ขายแล้ว '+fmt(it.sold)+' ครั้ง</div>'+
+   '<a class="btn" target="_blank" rel="noopener" href="'+LINE_URL+'">สั่งซื้อ</a></div>';
+}
+function best(){
+  var all=[];
+  for(var k in CATS){CATS[k].items.forEach(function(i){all.push({k:k,i:i})})}
+  return all.filter(function(x){return x.i.sold>=MIN_SOLD}).sort(function(a,b){return b.i.sold-a.i.sold}).slice(0,BEST_COUNT);
+}
+function home(){
+  var b=best(),h='<div class="hero"><h1>FILL <span style="color:var(--red2)">SHOP</span></h1><p>ร้านขายรหัสเกม ราคาถูก ส่งไว</p></div>';
+  h+='<h2>หมวดหมู่เกม</h2><div class="cats">';
+  for(var k in CATS){h+='<a class="cat" href="#'+k+'">'+art[k]+'<div>'+CATS[k].name+'</div></a>'}
+  h+='</div>';
+  if(b.length){h+='<h2>🔥 สินค้าขายดี</h2><div class="grid">'+b.map(function(x){return card(x.k,x.i,true)}).join('')+'</div>'}
+  return h;
+}
+function cat(k){
+  var c=CATS[k],bs=best().map(function(x){return x.i});
+  return '<a class="btn o" href="#home">← กลับหน้าแรก</a><div class="banner">'+art[k]+'</div><h2>'+c.name+'</h2><div class="grid">'+
+   c.items.map(function(i){return card(k,i,bs.indexOf(i)>-1)}).join('')+'</div>';
+}
+function route(){
+  var r=(location.hash||"#home").slice(1);
+  if(!CATS[r])r="home";
+  document.getElementById("app").innerHTML=r==="home"?home():cat(r);
+  document.querySelectorAll("#nav a").forEach(function(a){a.className=a.dataset.r===r?"on":""});
+  window.scrollTo(0,0);
+}
+document.getElementById("ft").href=LINE_URL;
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
