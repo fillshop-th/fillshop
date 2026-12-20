@@ -2,8 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>Fill Shop – ร้านขายรหัสเกม</title>
-<meta name="claude:search" content="เว็บไซต์ร้านขายรหัสเกมชื่อ Fill Shop ธีมสีแดง มีหมวดหมู่ Free Fire (เพชร) และ Robux เลือกซื้อแพ็กเกจ และมีส่วนสินค้าขายดีที่คำนวณจากยอดขายอัตโนมัติ คล้ายร้านเติมเกมออนไลน์">
+<title>Fill Shop – ร้านขายไอดีเกม</title>
+<meta name="claude:search" content="เว็บไซต์ร้านขายไอดีเกมชื่อ Fill Shop ธีมสีแดง มีหมวดหมู่ งบน้อย (Free Fire) และ Blox Fruits (Roblox) เลือกซื้อไอดีเกม และมีส่วนสินค้าขายดีที่คำนวณจากยอดขายอัตโนมัติ คล้ายร้านเติมเกมออนไลน์">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--red:#e11d2e;--red2:#ff4d5a;--bg:#140607;--card:#220a0d;--line:#4a1218;--tx:#fff2f2;--mut:#e0a8ad}
@@ -45,8 +45,8 @@ footer a{color:var(--red2)}
   <a class="logo" href="#home">FILL<b> SHOP</b></a>
   <nav id="nav">
     <a href="#home" data-r="home">หน้าแรก</a>
-    <a href="#freefire" data-r="freefire">Free Fire</a>
-    <a href="#robux" data-r="robux">Robux</a>
+    <a href="#freefire" data-r="freefire">ID งบน้อย</a>
+    <a href="#roblox" data-r="roblox">ID Blox Fruits</a>
   </nav>
 </header>
 <main id="app"></main>
@@ -59,25 +59,29 @@ var BEST_COUNT = 4;   // จำนวนสินค้าขายดีที�
 var MIN_SOLD = 50;    // ต้องขายได้อย่างน้อยเท่านี้ถึงจะขึ้น "ขายดี"
 // sold = ยอดขายที่ขายไปแล้ว (แก้ตัวเลขได้เลย) ราคาด้านล่างเป็นตัวอย่าง
 var CATS = {
-  freefire:{name:"Free Fire", unit:"เพชร", items:[
-    {n:"100 เพชร",pr:35,sold:320},{n:"310 เพชร",pr:99,sold:540},{n:"520 เพชร",pr:165,sold:210},
-    {n:"1,060 เพชร",pr:329,sold:120},{n:"2,180 เพชร",pr:659,sold:35},{n:"5,600 เพชร",pr:1649,sold:8}]},
-  robux:{name:"Robux", unit:"Robux", items:[
-    {n:"80 Robux",pr:39,sold:150},{n:"400 Robux",pr:179,sold:410},{n:"800 Robux",pr:349,sold:260},
-    {n:"1,700 Robux",pr:699,sold:90},{n:"4,500 Robux",pr:1790,sold:20}]}
+  freefire:{name:"ID งบน้อย", game:"Free Fire", items:[
+    {n:"ไอดีเริ่มต้น",d:"ไอดีใหม่ เหมาะกับมือใหม่",pr:50,stock:20,sold:120},
+    {n:"ไอดีเลเวลกลาง",d:"เลเวล 40+ มีตัวละครหลายตัว",pr:250,stock:8,sold:60},
+    {n:"ไอดีเลเวลสูง",d:"เลเวล 60+ สกินเยอะ",pr:900,stock:3,sold:15}]},
+  roblox:{name:"ID Blox Fruits", game:"Roblox", items:[
+    {n:"ไอดีเริ่มต้น",d:"ไอดีใหม่ พร้อมเล่น",pr:40,stock:30,sold:200},
+    {n:"ไอดีเลเวลสูง",d:"เลเวล 700+ พร้อมผลดี",pr:300,stock:5,sold:45},
+    {n:"ไอดีผลหายาก",d:"มีผลหายาก ของครบ",pr:1200,stock:2,sold:6}]}
 };
+// stock = จำนวนไอดีที่เหลือ, sold = ขายไปแล้ว (แก้เองได้) ราคา/รายละเอียดเป็นตัวอย่าง
 // ===== โค้ดเว็บ =====
 var art = {
  freefire:'<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a00"/><stop offset="1" stop-color="#b0001a"/></linearGradient></defs><rect width="400" height="220" fill="url(#a)"/><path d="M200 30c10 40 55 55 55 105a55 55 0 0 1-110 0c0-25 15-35 25-55 8 18 20 22 20 22s-5-45 10-72z" fill="#ffd34d"/><path d="M200 95c6 22 28 30 28 55a28 28 0 0 1-56 0c0-14 8-20 14-32 4 10 11 12 11 12s-3-20 3-35z" fill="#fff3b0"/><text x="200" y="205" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="sans-serif">FREE FIRE</text></svg>',
- robux:'<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3f"/><stop offset="1" stop-color="#7a0f1a"/></linearGradient></defs><rect width="400" height="220" fill="url(#b)"/><polygon points="200,25 252,55 252,115 200,145 148,115 148,55" fill="#f2f2f2"/><polygon points="200,50 232,68 232,102 200,120 168,102 168,68" fill="#e11d2e"/><rect x="190" y="78" width="20" height="14" fill="#fff"/><text x="200" y="195" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="sans-serif">ROBUX</text></svg>'
+ roblox:'<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3f"/><stop offset="1" stop-color="#7a0f1a"/></linearGradient></defs><rect width="400" height="220" fill="url(#b)"/><polygon points="200,25 252,55 252,115 200,145 148,115 148,55" fill="#f2f2f2"/><polygon points="200,50 232,68 232,102 200,120 168,102 168,68" fill="#e11d2e"/><rect x="190" y="78" width="20" height="14" fill="#fff"/><text x="200" y="195" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="sans-serif">BLOX FRUITS</text></svg>'
 };
 function fmt(n){return n.toLocaleString("th-TH")}
 function card(key,it,tag){
-  var msg=encodeURIComponent("สนใจสั่งซื้อ "+CATS[key].name+" "+it.n+" ราคา "+it.pr+" บาท");
-  return '<div class="p">'+(tag?'<span class="tag">🔥 ขายดี</span>':'')+
-   '<div class="g">'+CATS[key].name+'</div><div class="n">'+it.n+'</div>'+
-   '<div class="pr">฿'+fmt(it.pr)+'</div><div class="s">ขายแล้ว '+fmt(it.sold)+' ครั้ง</div>'+
-   '<a class="btn" target="_blank" rel="noopener" href="'+LINE_URL+'">สั่งซื้อ</a></div>';
+  var out=it.stock<=0;
+  var link=LINE_URL+(LINE_URL.indexOf("?")>-1?"":"");
+  return '<div class="p">'+(tag&&!out?'<span class="tag">🔥 ขายดี</span>':'')+
+   '<div class="g">'+(CATS[key].game||CATS[key].name)+'</div><div class="n">'+it.n+'</div><div class="g">'+it.d+'</div>'+
+   '<div class="pr">฿'+fmt(it.pr)+'</div><div class="s">'+(out?'สินค้าหมด':'เหลือ '+fmt(it.stock)+' ไอดี')+' · ขายแล้ว '+fmt(it.sold)+'</div>'+
+   (out?'<span class="btn" style="background:#444">สินค้าหมด</span>':'<a class="btn" target="_blank" rel="noopener" href="'+link+'">สั่งซื้อ</a>')+'</div>';
 }
 function best(){
   var all=[];
@@ -85,7 +89,7 @@ function best(){
   return all.filter(function(x){return x.i.sold>=MIN_SOLD}).sort(function(a,b){return b.i.sold-a.i.sold}).slice(0,BEST_COUNT);
 }
 function home(){
-  var b=best(),h='<div class="hero"><h1>FILL <span style="color:var(--red2)">SHOP</span></h1><p>ร้านขายรหัสเกม ราคาถูก ส่งไว</p></div>';
+  var b=best(),h='<div class="hero"><h1>FILL <span style="color:var(--red2)">SHOP</span></h1><p>ร้านขายไอดีเกม ราคาถูก ส่งไว</p></div>';
   h+='<h2>หมวดหมู่เกม</h2><div class="cats">';
   for(var k in CATS){h+='<a class="cat" href="#'+k+'">'+art[k]+'<div>'+CATS[k].name+'</div></a>'}
   h+='</div>';
