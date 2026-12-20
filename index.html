@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Fill Shop – ร้านขายไอดีเกม</title>
-<meta name="claude:search" content="เว็บไซต์ร้านขายไอดีเกมชื่อ Fill Shop ธีมสีแดง มีหมวดหมู่ งบน้อย (Free Fire) และ Blox Fruits (Roblox) เลือกซื้อไอดีเกม และมีส่วนสินค้าขายดีที่คำนวณจากยอดขายอัตโนมัติ คล้ายร้านเติมเกมออนไลน์">
+<meta name="claude:search" content="เว็บไซต์ร้านขายไอดีเกมชื่อ Fill Shop ธีมสีแดง มีหมวดหมู่ ID งบน้อย (Free Fire) และ ID Blox Fruits (Roblox) เลือกซื้อไอดีเกม และมีส่วนสินค้าขายดีที่คำนวณจากยอดขายอัตโนมัติ คล้ายร้านเติมเกมออนไลน์">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--red:#e11d2e;--red2:#ff4d5a;--bg:#140607;--card:#220a0d;--line:#4a1218;--tx:#fff2f2;--mut:#e0a8ad}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;background:var(--bg);color:var(--tx);background-image:radial-gradient(circle at 50% -10%,#5a0d16 0,transparent 55%)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#1c070a;border-bottom:2px solid var(--red);display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
-.logo{font-weight:800;font-size:22px;letter-spacing:1px;color:#fff;text-decoration:none}
+header{flex-wrap:wrap;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#1c070a;border-bottom:2px solid var(--red);display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+.logo{white-space:nowrap;font-weight:800;font-size:18px;letter-spacing:1px;color:#fff;text-decoration:none}
 .logo b{color:var(--red2)}
 nav{display:flex;gap:6px}
-nav a{color:var(--tx);text-decoration:none;font-size:14px;padding:7px 11px;border-radius:20px;border:1px solid var(--line)}
+nav a{white-space:nowrap;color:var(--tx);text-decoration:none;font-size:13px;padding:7px 9px;border-radius:20px;border:1px solid var(--line)}
 nav a.on{background:var(--red);border-color:var(--red)}
 main{max-width:900px;margin:0 auto;padding:16px 14px 40px}
 .hero{text-align:center;padding:22px 10px 6px}
@@ -36,6 +36,7 @@ h2{font-size:19px;margin:26px 0 12px;border-left:4px solid var(--red);padding-le
 .btn.o{background:none;border:1px solid var(--red);color:var(--tx);display:inline-block;padding:8px 14px;margin:0 0 6px}
 .banner{border-radius:16px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line)}
 .banner svg{display:block;width:100%;height:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;line-height:1.7}.box b{color:var(--red2)}.note{color:var(--mut);font-size:13px}.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}.row:last-child{border:0}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:20px 14px 30px;border-top:1px solid var(--line)}
 footer a{color:var(--red2)}
 </style>
@@ -45,8 +46,8 @@ footer a{color:var(--red2)}
   <a class="logo" href="#home">FILL<b> SHOP</b></a>
   <nav id="nav">
     <a href="#home" data-r="home">หน้าแรก</a>
-    <a href="#freefire" data-r="freefire">ID งบน้อย</a>
-    <a href="#roblox" data-r="roblox">ID Blox Fruits</a>
+    <a href="#topup" data-r="topup">เติมเงิน</a>
+    <a href="#history" data-r="history">ประวัติการสั่งซื้อ</a>
   </nav>
 </header>
 <main id="app"></main>
@@ -72,16 +73,16 @@ var CATS = {
 // ===== โค้ดเว็บ =====
 var art = {
  freefire:'<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a00"/><stop offset="1" stop-color="#b0001a"/></linearGradient></defs><rect width="400" height="220" fill="url(#a)"/><path d="M200 30c10 40 55 55 55 105a55 55 0 0 1-110 0c0-25 15-35 25-55 8 18 20 22 20 22s-5-45 10-72z" fill="#ffd34d"/><path d="M200 95c6 22 28 30 28 55a28 28 0 0 1-56 0c0-14 8-20 14-32 4 10 11 12 11 12s-3-20 3-35z" fill="#fff3b0"/><text x="200" y="205" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="sans-serif">FREE FIRE</text></svg>',
- roblox:'<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3f"/><stop offset="1" stop-color="#7a0f1a"/></linearGradient></defs><rect width="400" height="220" fill="url(#b)"/><polygon points="200,25 252,55 252,115 200,145 148,115 148,55" fill="#f2f2f2"/><polygon points="200,50 232,68 232,102 200,120 168,102 168,68" fill="#e11d2e"/><rect x="190" y="78" width="20" height="14" fill="#fff"/><text x="200" y="195" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="sans-serif">BLOX FRUITS</text></svg>'
+ roblox:'<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3f"/><stop offset="1" stop-color="#7a0f1a"/></linearGradient></defs><rect width="400" height="220" fill="url(#b)"/><polygon points="200,25 252,55 252,115 200,145 148,115 148,55" fill="#f2f2f2"/><polygon points="200,50 232,68 232,102 200,120 168,102 168,68" fill="#e11d2e"/><rect x="190" y="78" width="20" height="14" fill="#fff"/><text x="200" y="195" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="sans-serif">ROBLOX</text></svg>'
 };
 function fmt(n){return n.toLocaleString("th-TH")}
 function card(key,it,tag){
-  var out=it.stock<=0;
+  var out=it.stock<=0, idx=CATS[key].items.indexOf(it);
   var link=LINE_URL+(LINE_URL.indexOf("?")>-1?"":"");
   return '<div class="p">'+(tag&&!out?'<span class="tag">🔥 ขายดี</span>':'')+
    '<div class="g">'+(CATS[key].game||CATS[key].name)+'</div><div class="n">'+it.n+'</div><div class="g">'+it.d+'</div>'+
    '<div class="pr">฿'+fmt(it.pr)+'</div><div class="s">'+(out?'สินค้าหมด':'เหลือ '+fmt(it.stock)+' ไอดี')+' · ขายแล้ว '+fmt(it.sold)+'</div>'+
-   (out?'<span class="btn" style="background:#444">สินค้าหมด</span>':'<a class="btn" target="_blank" rel="noopener" href="'+link+'">สั่งซื้อ</a>')+'</div>';
+   (out?'<span class="btn" style="background:#444">สินค้าหมด</span>':'<a class="btn" target="_blank" rel="noopener" onclick="addOrder(\''+key+'\','+idx+')" href="'+link+'">สั่งซื้อ</a>')+'</div>';
 }
 function best(){
   var all=[];
@@ -101,10 +102,32 @@ function cat(k){
   return '<a class="btn o" href="#home">← กลับหน้าแรก</a><div class="banner">'+art[k]+'</div><h2>'+c.name+'</h2><div class="grid">'+
    c.items.map(function(i){return card(k,i,bs.indexOf(i)>-1)}).join('')+'</div>';
 }
+var PAY=["โอนผ่านพร้อมเพย์: (ใส่เลขพร้อมเพย์ของร้านที่นี่)","TrueMoney: (ใส่ช่องทางของร้านที่นี่)"];
+function addOrder(k,i){
+  try{
+    var l=JSON.parse(localStorage.getItem("fs_orders")||"[]"),it=CATS[k].items[i];
+    l.unshift({g:CATS[k].game||CATS[k].name,n:it.n,pr:it.pr,t:Date.now()});
+    localStorage.setItem("fs_orders",JSON.stringify(l.slice(0,50)));
+  }catch(e){}
+}
+function clearOrders(){try{localStorage.removeItem("fs_orders")}catch(e){}route()}
+function topup(){
+  return '<h2>เติมเงิน</h2><div class="box"><b>วิธีชำระเงิน</b><br>1. เลือกสินค้าแล้วกดปุ่ม สั่งซื้อ ระบบจะพาไปแชท LINE ของร้าน<br>2. โอนเงินตามช่องทางด้านล่าง แล้วส่งสลิปในแชท<br>3. ร้านตรวจยอดและส่งไอดีให้ทางแชท</div>'+
+   '<div class="box"><b>ช่องทางชำระเงิน</b><br>'+PAY.join('<br>')+'</div>'+
+   '<a class="btn" target="_blank" rel="noopener" href="'+LINE_URL+'">ติดต่อร้านทาง LINE</a>'+
+   '<p class="note">ตอนนี้ยังไม่ใช่ระบบเติมเครดิตอัตโนมัติ ร้านจะยืนยันยอดและส่งสินค้าให้ในแชท</p>';
+}
+function history(){
+  var l=[];try{l=JSON.parse(localStorage.getItem("fs_orders")||"[]")}catch(e){}
+  var h='<h2>ประวัติการสั่งซื้อ</h2>';
+  if(!l.length)return h+'<div class="box">ยังไม่มีรายการ กดปุ่ม สั่งซื้อ ที่สินค้า รายการจะขึ้นที่นี่</div><p class="note">รายการบันทึกเฉพาะในเครื่องนี้ ไม่ใช่การยืนยันการชำระเงิน</p>';
+  h+='<div class="box">'+l.map(function(o){return '<div class="row"><div><b>'+o.g+'</b> '+o.n+'<br><span class="note">'+new Date(o.t).toLocaleString("th-TH")+'</span></div><div>฿'+fmt(o.pr)+'</div></div>'}).join('')+'</div>';
+  return h+'<p class="note">รายการที่กดสั่งซื้อ บันทึกเฉพาะในเครื่องนี้ ไม่ใช่การยืนยันการชำระเงิน หากต้องการเช็กสถานะจริง ให้ถามร้านทาง LINE</p><a class="btn o" href="javascript:void(0)" onclick="clearOrders()">ล้างประวัติ</a>';
+}
 function route(){
   var r=(location.hash||"#home").slice(1);
-  if(!CATS[r])r="home";
-  document.getElementById("app").innerHTML=r==="home"?home():cat(r);
+  if(!CATS[r]&&r!=="topup"&&r!=="history")r="home";
+  document.getElementById("app").innerHTML=r==="home"?home():r==="topup"?topup():r==="history"?history():cat(r);
   document.querySelectorAll("#nav a").forEach(function(a){a.className=a.dataset.r===r?"on":""});
   window.scrollTo(0,0);
 }
